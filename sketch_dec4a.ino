@@ -3,11 +3,11 @@ int PinRot = 12;
 int PinGruen = 11;
 int ZeitLeucht = 500;  //In Millisekunden
 int ZeitAus = 100;
-
-
-//Test Kippschalter
+int RandomBegrenzung = 500;
+int delayRandom =10;
 int PinLOW = 2;
 int PinHIGH = 5;
+int delayFehler=50;
 
 void setup() {
   pinMode(PinRot, OUTPUT);
@@ -43,24 +43,41 @@ void setup() {
  
  // Random Fehler Funktion
  /*
-  Generieren einer zufälligen Zahl 
-  Abgleich Zahl aktuellem Iterationsschritt 
-  wenn Zahlen gleich => Fehler 
+  .Generieren einer zufälligen Zahl 
+  .Abgleich Zahl aktuellem Iterationsschritt 
+  .wenn Zahlen gleich => Fehler 
     Welche Konsequenzen hat ein Fehler 
     Rote LEDs blinken
     Warten auf bestätigung => Fehler Lösung 
     Wie wird Fehler aufgelöst? 
     Betätigen des Hebels 
  */
- void Fehler(){
-  randNummer=random(500);
-
- 
+void Fehler(){
+int randNummer=random(RandomBegrenzung);
+for(int i=0;i<RandomBegrenzung;i++)
+  if(i==randNummer)
+  {
+    while (digitalRead(PinLOW) != true)
+    {
+    digitalWrite(PinRot,HIGH);
+    delay(delayFehler);
+    digitalWrite(PinRot,LOW);
+    delay(delayFehler);
+    }
+    return;        
+  }
+  else delay(delayRandom);
  }
+
+
+
 
   //Party Funktion 
 
+
+
 void loop(){
-  Blinken();
+  //Blinken();
+  Fehler();
 
 }
