@@ -4,9 +4,9 @@ int PinGruen = 11;
 int ZeitLeucht = 500;  //In Millisekunden
 int ZeitAus = 100;
 int RandomBegrenzung = 500;
-int delayRandom =10;
-int PinLOW = 2;
-int PinHIGH = 5;
+int delayRandom =50;
+int PinLOW = A7;
+int PinHIGH = A5;
 int delayFehler=50;
 
 void setup() {
@@ -20,7 +20,7 @@ void setup() {
 //Taster Test Funktion
 // Hat zumindest von der Ausgabe her funktioniert, aber falsche Werte ausgegeben denke das Potential wird nicht vernünftig gehalten mit dme Mini Widerstand da 
  void TasterTest (){
-  if (digitalRead(PinLOW) == HIGH) {
+  if (analogRead(PinLOW) == 0) {
     Serial.println("Taster gedrueckt");
   } else {
     Serial.println("Taster nicht gedrueckt");
@@ -32,6 +32,7 @@ void setup() {
 // Zeiten können oben angepasst werden, müsste noch entsprechend verkabelt werden 
 // TODO: sollte wahrscheinlich generalisiert werden, dass man das quasi in der FUnktion übergibt, was wie blinken soll 
   void Blinken(){
+  analogWrite(PinHIGH, HIGH);
   digitalWrite(PinRot,HIGH);
   digitalWrite(PinGruen,HIGH);
   delay(ZeitLeucht);
@@ -59,8 +60,10 @@ for(int i=0;i<RandomBegrenzung;i++)
   if(i==randNummer)
   {
     digitalWrite(PinGruen,LOW);
-    while ((PinLOW) != true)
+    analogWrite(PinHIGH, HIGH);
+    while (analogRead(PinLOW) != false)
     {
+    Serial.println(PinLOW);
     digitalWrite(PinRot,HIGH);
     delay(delayFehler);
     digitalWrite(PinRot,LOW);
