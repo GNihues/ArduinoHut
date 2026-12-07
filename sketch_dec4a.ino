@@ -55,9 +55,11 @@ void setup() {
 void Fehler(){
 int randNummer=random(RandomBegrenzung);
 for(int i=0;i<RandomBegrenzung;i++)
+
   if(i==randNummer)
   {
-    while (digitalRead(PinLOW) != true)
+    digitalWrite(PinGruen,LOW);
+    while ((PinLOW) != true)
     {
     digitalWrite(PinRot,HIGH);
     delay(delayFehler);
